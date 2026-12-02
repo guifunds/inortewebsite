@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { Arrow } from './System.jsx'
 import { WHATSAPP, PHONE_DISPLAY, PHONE_TEL } from '../lib/contact.js'
+import { useAuth, inicioDe } from '../lib/auth.jsx'
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -15,6 +16,8 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  const { usuario } = useAuth()
+  const area = usuario ? { to: inicioDe(usuario), label: 'Minha área' } : { to: '/entrar', label: 'Entrar' }
 
   useEffect(() => { setOpen(false) }, [location.pathname])
   useEffect(() => {
@@ -53,6 +56,7 @@ export default function Header() {
           </nav>
           <div className="nav-right">
             <a href={PHONE_TEL} className="nav-phone">{PHONE_DISPLAY}</a>
+            <Link to={area.to} className="btn sm btn-login">{area.label}</Link>
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn sm btn-cta">Fale conosco</a>
             <button
               type="button"
@@ -77,6 +81,7 @@ export default function Header() {
           <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn lg btn-white" tabIndex={open ? 0 : -1}>
             Fale conosco no WhatsApp →
           </a>
+          <Link to={area.to} className="btn lg btn-ghost-white" tabIndex={open ? 0 : -1}>{usuario ? 'Minha área' : 'Entrar na área do cliente'}</Link>
           <a href={PHONE_TEL} className="btn lg btn-ghost-white" tabIndex={open ? 0 : -1}>{PHONE_DISPLAY}</a>
         </div>
       </div>

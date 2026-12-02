@@ -2,3 +2,9 @@ node_modules
 dist
 .vercel
 .DS_Store
+
+# Segredos e dados locais: nunca no Git
+.env
+.env.*
+!.env.example
+*.sql.gz

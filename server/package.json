@@ -1,0 +1,26 @@
+{
+  "name": "inorte-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "API da área de clientes da Inorte (login, simulações, relatórios com aprovação).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --env-file=.env --watch src/index.js",
+    "migrar": "node --env-file=.env scripts/migrar.js",
+    "carregar-empresas": "node --env-file=.env scripts/carregar-empresas.js",
+    "criar-admin": "node --env-file=.env scripts/criar-admin.js",
+    "limpar-sessoes": "node --env-file=.env scripts/limpar-sessoes.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "argon2": "^0.44.0",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,34 @@
+# /etc/systemd/system/inorte-api.service
+# Ativar: systemctl daemon-reload && systemctl enable --now inorte-api
+[Unit]
+Description=API da area de clientes Inorte
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=inorte
+Group=inorte
+WorkingDirectory=/opt/inorte/server
+ExecStart=/usr/bin/node --env-file=/opt/inorte/server/.env src/index.js
+Restart=on-failure
+RestartSec=5
+
+# Isolamento: o processo não ganha privilégios, não escreve no sistema
+# e não enxerga as pastas pessoais dos usuários da VPS.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+ReadOnlyPaths=/opt/inorte
+
+[Install]
+WantedBy=multi-user.target
