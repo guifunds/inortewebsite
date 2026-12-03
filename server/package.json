@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node --env-file=.env src/index.js",
     "dev": "node --env-file=.env --watch src/index.js",
+    "criar-usuario-app": "node --env-file=.env scripts/criar-usuario-app.js",
     "migrar": "node --env-file=.env scripts/migrar.js",
     "carregar-empresas": "node --env-file=.env scripts/carregar-empresas.js",
     "criar-admin": "node --env-file=.env scripts/criar-admin.js",

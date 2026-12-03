@@ -318,4 +318,4 @@ export default function SimuladorCore({ empresas: base, grupo, usarHash = false,
   )
 }
 
-export const NOTA_TECNICA = 'Estimativa técnica. Tomador no Lucro Real não cumulativo: hoje credita 9,25% de PIS/Cofins sobre o serviço como insumo; em 2027, a CBS/IBS destacada, nas condições do art. 47 da LC 214/2025. Lucro Presumido: PIS/Cofins de 3,65%, ISS e IRPJ/CSLL com o acréscimo na presunção sobre a receita acima de R$ 5 milhões (10% em 2026, LC 224/2025; 20% em 2027, LC 239/2026). Simples: Usinlok-2 e Queiroz-2 no Anexo III; Usinlok-4 no Anexo IV com ISS retido (PGDAS-D 2026). INSS patronal e retenções fora do cálculo.'
+export const NOTA_TECNICA = 'Estimativa técnica. Tomador no Lucro Real não cumulativo: hoje credita 9,25% de PIS/Cofins sobre o serviço como insumo; em 2027, a CBS/IBS destacada, nas condições do art. 47 da LC 214/2025. Lucro Presumido: PIS/Cofins de 3,65%, ISS e IRPJ/CSLL com o acréscimo na presunção sobre a receita acima de R$ 5 milhões (10% em 2026, LC 224/2025; 20% em 2027, LC 239/2026). Simples Nacional: alíquotas efetivas do Anexo III ou do Anexo IV (com ISS retido) conforme o PGDAS-D de 2026. INSS patronal e retenções fora do cálculo.'

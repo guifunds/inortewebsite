@@ -8,7 +8,6 @@ import Servicos from './pages/Servicos.jsx'
 import Sobre from './pages/Sobre.jsx'
 import Automacao from './pages/Automacao.jsx'
 import Contato from './pages/Contato.jsx'
-import Simulador from './pages/Simulador.jsx'
 import { AuthProvider, Protegida } from './lib/auth.jsx'
 import Entrar from './app/Entrar.jsx'
 import TrocarSenha from './app/TrocarSenha.jsx'
@@ -37,7 +36,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/contato" element={<Contato />} />
           {/* Fora do menu de propósito: dados de clientes, sem indexação. */}
-          <Route path="/simulador" element={<Simulador />} />
 
           {/* Área logada */}
           <Route path="/entrar" element={<Entrar />} />

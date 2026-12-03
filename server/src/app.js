@@ -11,7 +11,7 @@ import rotasPublico from './rotas/publico.js'
 
 export async function criarApp() {
   const app = Fastify({
-    trustProxy: '127.0.0.1',       // o Nginx da própria VPS informa o IP real do visitante
+    trustProxy: config.trustProxy, // quem informa o IP real do visitante (veja TRUST_PROXY)
     bodyLimit: 64 * 1024,          // nenhuma requisição legítima passa de alguns KB
     logger: {
       level: config.producao ? 'info' : 'debug',
@@ -35,6 +35,7 @@ export async function criarApp() {
   // X-Requested-With, que outro site não consegue enviar sem permissão (não há CORS liberado).
   app.addHook('onRequest', async (req, reply) => {
     reply.header('Cache-Control', 'no-store')
+    reply.header('x-vercel-enable-rewrite-caching', '0') // a Vercel nunca guarda respostas da API
     if (req.method === 'GET' || req.method === 'HEAD') return
     const origem = req.headers.origin
     if (req.headers['x-requested-with'] !== 'inorte' || (origem && origem !== config.origem)) {

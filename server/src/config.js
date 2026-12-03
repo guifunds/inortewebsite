@@ -21,6 +21,9 @@ export const config = {
   sessaoHoras: numero('SESSAO_HORAS', 8),
   sessaoInativaMin: numero('SESSAO_INATIVA_MIN', 120),
   linkDias: numero('LINK_DIAS', 90),
+  // Quem pode informar o IP real do visitante (X-Forwarded-For):
+  // '127.0.0.1' = Nginx da VPS (padrão); 'true' = Render/Vercel; 'false' = ninguém.
+  trustProxy: ((v) => (v === 'true' ? true : v === 'false' ? false : v))(process.env.TRUST_PROXY || '127.0.0.1'),
 }
 
 if (config.producao && !config.origem.startsWith('https://')) {
