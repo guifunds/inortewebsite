@@ -1,0 +1,31 @@
+# API da área de clientes no Render (plano gratuito). O site fica na Vercel.
+# Valores marcados "sync: false" são preenchidos no painel do Render, nunca aqui.
+services:
+  - type: web
+    name: inorte-api
+    runtime: node
+    plan: free
+    region: virginia            # mesma região do banco no Neon (us-east-1)
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/index.js
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SESSAO_HORAS
+        value: "8"
+      - key: SESSAO_INATIVA_MIN
+        value: "120"
+      - key: LINK_DIAS
+        value: "90"
+      - key: APP_ORIGIN          # endereço do site como o navegador vê, ex.: https://www.inorte.com.br
+        sync: false
+      - key: DATABASE_URL        # usuário inorte_app do Neon (o mesmo do server/.env)
+        sync: false
