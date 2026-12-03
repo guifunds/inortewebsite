@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:caminho*",
-      "destination": "https://TROQUE-PELO-SERVICO.onrender.com/api/:caminho*"
+      "destination": "https://inorte-api.onrender.com/api/:caminho*"
     },
     {
       "source": "/(.*)",
